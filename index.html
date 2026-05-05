@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prathy Construction | Residential Construction Experts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#C8982F;--gold-d:#A67C22;--gold-l:#E0B94A;--gold-glow:rgba(200,152,47,0.12);
+  --bg:#000000;--bg2:#080808;--card:#0e0e0e;
+  --border:#252525;--border-l:#2E2E2E;
+  --text:#FFFFFF;--muted:#888;--dimmed:#444;
+  --silver:#D4D4D4;
+  --FD:'Bebas Neue',sans-serif;--FB:'Plus Jakarta Sans',sans-serif;
+  --max:1200px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--FB);background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.container{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+/* ========== HERO CANVAS (hero section only) ========== */
+#global-canvas{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* ========== NAVBAR ========== */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 0;transition:background .4s,padding .4s;}
+.navbar.scrolled{background:rgba(8,8,8,.92);backdrop-filter:blur(24px);padding:12px 0;border-bottom:1px solid rgba(200,152,47,.08);box-shadow:0 4px 24px rgba(0,0,0,.4);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.logo-mark{display:flex;align-items:center;gap:12px;}
+.logo-mark .lg-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--gold-d));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--FD);font-size:1.4rem;color:#0A0A0A;letter-spacing:1px;}
+.logo-img{height:80px;width:auto;max-width:220px;object-fit:contain;display:block;flex-shrink:0;}
+.logo-mark .lg-text,.logo-mark .lg-sub{display:none;}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-links a{font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;padding:9px 16px;border-radius:6px;transition:color .3s,background .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,.04);}
+.nav-cta{background:var(--gold)!important;color:#0A0A0A!important;font-weight:700!important;padding:9px 22px!important;border-radius:6px!important;}
+.nav-cta:hover{background:var(--gold-d)!important;box-shadow:0 4px 20px rgba(200,152,47,.35)!important;}
+.mob-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+.mob-toggle span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+
+/* ========== HERO ========== */
+.hero{height:100vh;min-height:680px;position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,152,47,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,152,47,.025) 1px,transparent 1px);background-size:55px 55px;pointer-events:none;mask-image:radial-gradient(ellipse at 40% 80%,black 20%,transparent 70%);z-index:1;}
+.hero-content{position:relative;z-index:5;flex:1;display:flex;align-items:center;padding-top:90px;padding-bottom:80px;}
+.hero-content .container{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%;}
+.hero-left{}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,152,47,.12);border:1px solid rgba(200,152,47,.35);padding:8px 18px;border-radius:50px;font-size:.72rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:28px;animation:fadeUp .8s ease both;backdrop-filter:blur(8px);}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite;box-shadow:0 0 10px rgba(200,152,47,.8);}
+.hero-left h1{font-family:var(--FD);font-size:clamp(3.2rem,6vw,5.8rem);line-height:.92;letter-spacing:3px;margin-bottom:24px;animation:fadeUp .8s ease .1s both;}
+.hero-left h1 .gold{color:var(--gold);text-shadow:0 0 60px rgba(200,152,47,.4);}
+.hero-left h1 .silver{color:var(--silver);}
+.hero-desc{font-size:1rem;color:rgba(200,200,200,0.8);line-height:1.75;max-width:440px;margin-bottom:36px;animation:fadeUp .8s ease .2s both;}
+.hero-actions{display:flex;gap:14px;animation:fadeUp .8s ease .3s both;}
+.btn-p{background:var(--gold);color:#0A0A0A;padding:13px 30px;border-radius:8px;font-weight:700;font-size:.86rem;border:none;cursor:pointer;transition:background .3s,transform .2s,box-shadow .3s;display:inline-flex;align-items:center;gap:7px;}
+.btn-p:hover{background:var(--gold-d);transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,152,47,.35);}
+.btn-s{background:rgba(255,255,255,0.05);color:var(--text);padding:13px 30px;border-radius:8px;font-weight:600;font-size:.86rem;border:1px solid var(--border-l);cursor:pointer;transition:border-color .3s,background .3s;display:inline-flex;align-items:center;gap:7px;backdrop-filter:blur(8px);}
+.btn-s:hover{border-color:var(--gold);background:var(--gold-glow);}
+
+/* Stat floats */
+.stat-float{position:relative;display:inline-flex;align-items:center;gap:14px;background:rgba(22,22,22,.85);backdrop-filter:blur(20px);border:1px solid rgba(200,152,47,.22);border-radius:14px;padding:16px 20px;box-shadow:0 8px 36px rgba(0,0,0,.5);animation:fadeUp .8s ease .5s both;margin-top:28px;margin-right:14px;}
+.stat-float .sn{font-family:var(--FD);font-size:2.2rem;color:var(--gold);line-height:1;}
+.stat-float .sl{font-size:.68rem;color:var(--muted);line-height:1.5;text-transform:uppercase;letter-spacing:1px;}
+.stat-float.gold-card{background:linear-gradient(135deg,var(--gold),var(--gold-d));border-color:transparent;}
+.stat-float.gold-card .sn,.stat-float.gold-card .sl{color:#0A0A0A;}
+
+/* Progress HUD */
+.hero-progress{position:absolute;bottom:0;left:0;right:0;z-index:6;padding:18px 28px 16px;background:linear-gradient(to top,rgba(8,8,8,.85) 60%,transparent);}
+.prog-row{display:flex;align-items:center;gap:14px;max-width:var(--max);margin:0 auto;}
+.prog-phase{font-size:.68rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;min-width:100px;}
+.prog-track{flex:1;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));border-radius:2px;width:0%;transition:width .1s linear;}
+.prog-pct{font-size:.68rem;font-weight:700;color:var(--dimmed);min-width:32px;text-align:right;}
+.phase-dots{display:flex;gap:18px;margin-top:8px;max-width:var(--max);margin-left:auto;margin-right:auto;}
+.pd{display:flex;align-items:center;gap:5px;font-size:.62rem;color:var(--dimmed);text-transform:uppercase;letter-spacing:1px;}
+.pd::before{content:'';width:5px;height:5px;border-radius:50%;background:rgba(200,152,47,.2);border:1px solid rgba(200,152,47,.3);transition:.4s;}
+.pd.active{color:var(--gold);}
+.pd.active::before{background:var(--gold);box-shadow:0 0 8px rgba(200,152,47,.8);}
+.pd.done::before{background:var(--gold-d);}
+
+/* ========== STATS BAR ========== */
+.stats-bar{padding:50px 0;background:linear-gradient(135deg,var(--gold) 0%,#B08526 35%,var(--gold-l) 65%,var(--gold) 100%);position:relative;overflow:hidden;}
+.stats-bar::after{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:shimmer 4s ease-in-out infinite;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.stat-item{text-align:center;padding:10px;}
+.stat-item .num{font-family:var(--FD);font-size:4.2rem;color:#1a1200;line-height:1;margin-bottom:4px;}
+.stat-item .lbl{font-size:.9rem;color:#2a1e00;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;}
+
+/* ========== SECTIONS ========== */
+.section{padding:100px 0;}
+.sec-label{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:2.5px;margin-bottom:14px;}
+.sec-label::before{content:'';width:28px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-l));}
+.sec-title{font-family:var(--FD);font-size:clamp(1.9rem,3.5vw,3rem);color:var(--gold);letter-spacing:1.5px;line-height:1.05;margin-bottom:18px;}
+.sec-desc{color:var(--muted);font-size:.96rem;line-height:1.75;max-width:540px;}
+
+/* ========== OVERVIEW ========== */
+.overview{position:relative;}
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.ov-card{background:linear-gradient(160deg,rgba(25,25,25,0.88),rgba(19,19,19,0.88));backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:16px;transition:border-color .4s,transform .3s,box-shadow .3s;position:relative;overflow:hidden;display:block;}
+.ov-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform:scaleX(0);transition:transform .4s;z-index:2;}
+.ov-card:hover{border-color:rgba(200,152,47,.35);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 40px rgba(200,152,47,.07);}
+.ov-card:hover::before{transform:scaleX(1);}
+.ov-card img{width:100%;height:180px;object-fit:cover;border-bottom:1px solid rgba(255,255,255,0.05);transition:transform .6s ease,filter .4s ease;}
+.ov-card h3{font-family:var(--FD);font-size:1.3rem;letter-spacing:1px;margin-top:18px;margin-bottom:0;color:var(--gold);padding-left:22px;padding-right:22px;}
+.ov-card p{color:var(--muted);font-size:.85rem;line-height:1.65;margin-top:6px;margin-bottom:18px;padding-left:22px;padding-right:22px;}
+.card-link{font-size:.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;display:inline-flex;align-items:center;gap:6px;transition:gap .3s;padding-left:22px;padding-right:22px;margin-bottom:22px;}
+.ov-card:hover .card-link{gap:12px;}
+.ov-card:hover img{transform:scale(1.08);filter:brightness(1.1);}
+.ov-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0) 40%,rgba(0,0,0,0.6));opacity:0;transition:opacity .4s;}
+.ov-card:hover::after{opacity:1;}
+
+/* ========== PROJECTS ========== */
+.projects{position:relative;}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.proj-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);transition:transform .4s,box-shadow .4s,border-color .4s;}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5);border-color:rgba(200,152,47,.3);}
+.proj-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s;}
+.proj-card:hover img{transform:scale(1.05);}
+.proj-info{position:absolute;bottom:0;left:0;right:0;padding:22px;background:linear-gradient(to top,rgba(8,8,8,.95),rgba(8,8,8,.5) 60%,transparent);}
+.proj-info h3{font-family:var(--FD);font-size:1.25rem;letter-spacing:1px;margin-bottom:4px;}
+.proj-info span{font-size:.76rem;color:var(--gold);font-weight:600;}
+
+/* ========== TESTIMONIALS ========== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;}
+.testi-card{background:rgba(24,24,24,0.88);backdrop-filter:blur(12px);padding:30px 26px;border-radius:16px;border:1px solid var(--border);position:relative;transition:border-color .3s,transform .3s;}
+.testi-card::before{content:'\201C';position:absolute;top:14px;left:22px;font-family:var(--FD);font-size:4.5rem;color:rgba(200,152,47,.1);line-height:1;}
+.testi-card:hover{border-color:rgba(200,152,47,.25);transform:translateY(-4px);}
+.testi-card p{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:18px;font-style:italic;position:relative;}
+.testi-card h4{color:var(--gold);font-size:.84rem;font-weight:700;}
+
+/* ========== WHY US — REDESIGNED ========== */
+.why-us{position:relative;}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;}
+
+.why-card{
+  position:relative;
+  background:#0e0e0e;
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  border-radius:0 14px 14px 0;
+  padding:32px 24px 28px 28px;
+  overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,.68,0,1.2),box-shadow .35s,background .35s,border-color .35s;
+}
+.why-card:hover{
+  transform:translateY(-6px) translateX(2px);
+  box-shadow:0 20px 50px rgba(0,0,0,.5),-4px 0 24px rgba(200,152,47,.18);
+  background:#111;
+  border-color:var(--border-l);
+}
+.why-num{
+  position:absolute;top:-12px;right:14px;
+  font-family:var(--FD);font-size:7rem;line-height:1;
+  color:rgba(200,152,47,.07);letter-spacing:-2px;
+  pointer-events:none;transition:color .35s;user-select:none;
+}
+.why-card:hover .why-num{color:rgba(200,152,47,.13);}
+.why-icon{
+  width:36px;height:36px;
+  border:1px solid rgba(200,152,47,.3);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  margin-bottom:20px;background:rgba(200,152,47,.06);
+  transition:background .3s,border-color .3s;position:relative;z-index:2;
+}
+.why-card:hover .why-icon{background:rgba(200,152,47,.12);border-color:rgba(200,152,47,.55);}
+.why-card h3{
+  font-family:var(--FD);font-size:1.25rem;letter-spacing:1.5px;
+  color:var(--gold);margin-bottom:10px;position:relative;z-index:2;
+}
+.why-card p{
+  color:var(--muted);font-size:.82rem;line-height:1.7;
+  position:relative;z-index:2;transition:color .3s;
+}
+.why-card:hover p{color:#999;}
+.why-tag{
+  display:inline-block;margin-top:16px;
+  font-size:.65rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.5px;color:rgba(200,152,47,.5);
+  position:relative;z-index:2;
+}
+
+/* ========== CTA ========== */
+.cta-section{padding:80px 0;}
+.cta-box{background:rgba(26,26,26,0.88);backdrop-filter:blur(16px);border:1px solid rgba(200,152,47,.15);border-radius:20px;padding:60px;text-align:center;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold-l),var(--gold),transparent);}
+.cta-box::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center bottom,rgba(200,152,47,.07) 0%,transparent 60%);pointer-events:none;}
+.cta-box h2{font-family:var(--FD);font-size:clamp(1.9rem,3.8vw,3rem);letter-spacing:2px;margin-bottom:14px;position:relative;z-index:1;}
+.cta-box h2 span{color:var(--gold);text-shadow:0 0 28px rgba(200,152,47,.35);}
+.cta-box p{color:var(--muted);font-size:.96rem;line-height:1.7;max-width:480px;margin:0 auto 30px;position:relative;z-index:1;}
+.cta-box .btn-p{position:relative;z-index:1;}
+
+/* ========== FOOTER ========== */
+.footer{border-top:1px solid var(--border);padding:60px 0 28px;background:rgba(8,8,8,0.95);backdrop-filter:blur(12px);position:relative;}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,152,47,.3),transparent);}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+.footer-brand .brand-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.footer-brand .brand-logo .lg-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--gold-d));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--FD);font-size:1.1rem;color:#0A0A0A;}
+.footer-brand .brand-logo .lg-text{font-family:var(--FD);font-size:1.1rem;letter-spacing:1.5px;}
+.footer-brand p{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:18px;max-width:280px;}
+.footer-social{display:flex;gap:8px;}
+.footer-social a{width:38px;height:38px;background:linear-gradient(135deg,#1A1A1A,#141414);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:border-color .3s,background .3s,transform .2s;}
+.footer-social a:hover{border-color:var(--gold);background:var(--gold-glow);transform:translateY(-2px);}
+.footer-col h4{font-family:var(--FD);font-size:1.05rem;letter-spacing:1.5px;margin-bottom:18px;color:var(--text);}
+.footer-col a{display:block;font-size:.82rem;color:var(--muted);padding:5px 0;transition:color .3s,padding-left .3s;}
+.footer-col a:hover{color:var(--gold);padding-left:6px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:.75rem;color:var(--dimmed);}
+
+/* ========== FADE IN ========== */
+.fi{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.fi.visible{opacity:1;transform:translateY(0);}
+
+/* ========== KEYFRAMES ========== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+@keyframes shake{
+  0%,100%{transform:translateY(0);}
+  15%{transform:translateY(-7px);}
+  30%{transform:translateY(7px);}
+  45%{transform:translateY(-5px);}
+  60%{transform:translateY(5px);}
+  75%{transform:translateY(-3px);}
+  90%{transform:translateY(3px);}
+}
+
+/* Stat floats — absolute anchored positions */
+.stat-float-tr{
+  position:absolute;top:110px;right:28px;z-index:6;
+  animation:fadeUp .8s ease .6s both,shake 3.2s ease-in-out 1.8s infinite;
+}
+.stat-float-bl{
+  position:absolute;top:230px;right:28px;margin-top:0;margin-left:0;z-index:6;
+  animation:fadeUp .8s ease .75s both,shake 3.2s ease-in-out 2.2s infinite;
+}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:992px){
+  .hero-content .container{grid-template-columns:1fr;}
+  .ov-grid{grid-template-columns:1fr 1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta-box{padding:40px 24px;}
+  .stat-float-tr{top:90px;right:16px;}
+  .stat-float-bl{bottom:80px;left:16px;}
+  .stat-float .sn{font-size:1.7rem;}
+  .stat-float .sl{font-size:.6rem;}
+  .stat-float{padding:12px 14px;gap:10px;border-radius:10px;}
+}
+@media(max-width:768px){
+  .proj-grid,.testi-grid,.ov-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .mob-toggle{display:flex;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(8,8,8,.98);backdrop-filter:blur(24px);padding:14px 22px 20px;border-bottom:1px solid var(--border);gap:4px;}
+  .nav-links.open a{padding:11px 14px;width:100%;border-radius:8px;}
+  .section{padding:64px 0;}
+  .hero-left h1{font-size:clamp(2.8rem,11vw,5rem);}
+  .footer-grid{grid-template-columns:1fr;}
+  .phase-dots{flex-wrap:wrap;gap:10px;}
+  .stat-float-tr,.stat-float-bl{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="logo-mark">
+        <img src="logo.png" alt="Prathy Construction" class="logo-img">
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html" class="nav-cta">Get Quote</a>
+      </div>
+      <button class="mob-toggle" id="mobToggle"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="global-canvas"></canvas>
+  <div class="hero-grid"></div>
+
+  <div class="stat-float gold-card stat-float-tr">
+    <div class="sn">10+</div>
+    <div class="sl">Years<br>Experience</div>
+  </div>
+
+  <div class="stat-float stat-float-bl">
+    <div class="sn">50+</div>
+    <div class="sl">Projects<br>Completed</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-left">
+        <div class="hero-badge">Residential Construction Experts</div>
+        <h1>WE BUILD<br>YOUR <span class="gold">DREAM</span><br><span class="silver">HOME</span></h1>
+        <p class="hero-desc">From land survey to full building construction — Prathy Construction delivers quality residential projects with complete transparency. 1000 sq.ft homes built in 10 months.</p>
+        <div class="hero-actions">
+          <a href="contact.html" class="btn-p">Get Free Quote ↗</a>
+          <a href="services.html" class="btn-s">Our Services →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-progress">
+    <div class="prog-row">
+      <span class="prog-phase" id="phase-name">Foundation</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="prog-pct" id="prog-pct">0%</span>
+    </div>
+    <div class="phase-dots">
+      <div class="pd active" id="pd0">Foundation</div>
+      <div class="pd" id="pd1">Walls</div>
+      <div class="pd" id="pd2">Roof</div>
+      <div class="pd" id="pd3">Windows</div>
+      <div class="pd" id="pd4">Finish</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fi"><div class="num" data-count="50" data-suffix="+">0</div><div class="lbl">Projects Done</div></div>
+      <div class="stat-item fi"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl">Responsibility</div></div>
+      <div class="stat-item fi"><div class="num" data-count="10" data-suffix="">0</div><div class="lbl">Months Timeline</div></div>
+      <div class="stat-item fi"><div class="num" data-count="1000" data-suffix="">0</div><div class="lbl">Sq.Ft Standard</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="section overview" id="overview">
+  <div class="container">
+    <div class="sec-label">What We Do</div>
+    <h2 class="sec-title fi">END-TO-END CONSTRUCTION</h2>
+    <p class="sec-desc fi">From first survey to final handover — we manage every stage of building your home.</p>
+    <div class="ov-grid">
+      <a href="services.html" class="ov-card fi">
+        <img src="cons2.jpg" alt="Prathy Construction">
+        <h3>PRE-CONSTRUCTION</h3>
+        <p>Land survey, VLT, DTCP approval, building plan approval — all handled before ground-breaking.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <a href="services.html" class="ov-card fi">
+        <img src="cons1.jpg" alt="Prathy Construction">
+        <h3>FULL CONSTRUCTION</h3>
+        <p>Foundation to slab to full building — professional execution on schedule and within scope.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+      <a href="services.html" class="ov-card fi">
+        <img src="cons3.jpg" alt="Prathy Construction">
+        <h3>PROTECTION & FINISH</h3>
+        <p>Waterproofing, anti-termite treatment, crack treatment, cool roof tiles — all included.</p>
+        <span class="card-link">Learn More →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section projects" id="projects">
+  <div class="container">
+    <div class="sec-label">Our Work</div>
+    <h2 class="sec-title fi">RECENT PROJECTS</h2>
+    <p class="sec-desc fi">A glimpse of homes we've built with precision and care.</p>
+    <div class="proj-grid">
+      <div class="proj-card fi">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=450&fit=crop" alt="Modern Home">
+        <div class="proj-info"><h3>Modern Home</h3><span>1200 sq.ft • Completed</span></div>
+      </div>
+      <div class="proj-card fi">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600&h=450&fit=crop" alt="Duplex House">
+        <div class="proj-info"><h3>Duplex House</h3><span>1500 sq.ft • G+1 Structure</span></div>
+      </div>
+      <div class="proj-card fi">
+        <img src="https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=600&h=450&fit=crop" alt="Budget Home">
+        <div class="proj-info"><h3>Budget Home</h3><span>1000 sq.ft • Affordable Build</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="sec-label">Client Feedback</div>
+    <h2 class="sec-title fi">WHAT OUR CLIENTS SAY</h2>
+    <div class="testi-grid">
+
+      <div class="testi-card fi">
+        <p>
+          "They completed my house exactly on time without any delays.
+          The entire team was professional and easy to communicate with.
+          There were no hidden costs, everything was clearly explained.
+          The construction quality exceeded our expectations.
+          I would definitely recommend them to anyone planning to build a home."
+        </p>
+        <h4>— Rajesh Kumar</h4>
+      </div>
+
+      <div class="testi-card fi">
+        <p>
+          "From plan approval to final construction, everything was handled smoothly.
+          We didn’t have to worry about coordination or follow-ups.
+          The team kept us updated at every stage of the project.
+          Their transparency and commitment made the process stress-free.
+          Overall, it was a very satisfying experience working with them."
+        </p>
+        <h4>— Priya S</h4>
+      </div>
+
+      <div class="testi-card fi">
+        <p>
+          "One of the best construction companies in our area.
+          They used high-quality materials and maintained great workmanship.
+          The project was completed within the promised timeline.
+          Their attention to detail really stood out in the final result.
+          Highly recommended for anyone looking for reliable builders."
+        </p>
+        <h4>— Aravind M</h4>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-us" id="why">
+  <div class="container">
+    <div class="sec-label">Why Us</div>
+    <h2 class="sec-title fi">WHY PRATHY CONSTRUCTION</h2>
+    <div class="why-grid">
+
+      <div class="why-card fi">
+        <span class="why-num">01</span>
+        <div class="why-icon">⏱</div>
+        <h3>Fixed Timeline</h3>
+        <p>1000 sq.ft completed in 10 months — guaranteed and on schedule.</p>
+        <span class="why-tag">Commitment</span>
+      </div>
+
+      <div class="why-card fi">
+        <span class="why-num">02</span>
+        <div class="why-icon">💰</div>
+        <h3>No Hidden Cost</h3>
+        <p>Transparent pricing from start to finish. What we quote is what you pay.</p>
+        <span class="why-tag">Transparency</span>
+      </div>
+
+      <div class="why-card fi">
+        <span class="why-num">03</span>
+        <div class="why-icon">🛡</div>
+        <h3>Full Responsibility</h3>
+        <p>We handle everything from approvals to finishing. One point of contact.</p>
+        <span class="why-tag">End-to-End</span>
+      </div>
+
+      <div class="why-card fi">
+        <span class="why-num">04</span>
+        <div class="why-icon">🏗</div>
+        <h3>Quality Materials</h3>
+        <p>We use only trusted, tested and durable materials on every project.</p>
+        <span class="why-tag">Grade A</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box fi">
+      <h2>READY TO <span>BUILD</span>?</h2>
+      <p>Get a free consultation and quotation for your residential construction project. We'll guide you through every step.</p>
+      <a href="tel:+91XXXXXXXXXX" class="btn-p">Request Free Quote ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-logo">
+          <img src="logo.png" alt="Prathy Construction" class="logo-img">
+        </div>
+        <p>Your trusted residential construction partner in Tamil Nadu. Quality homes built with transparency and full responsibility.</p>
+        <div class="footer-social">
+         <!-- <a href="#"></a><a href="#">📸</a><a href="#">🎬</a><a href="#">💬</a>-->
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>PAGES</h4>
+        <a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="process.html">Process</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>SERVICES</h4>
+        <a href="services.html">Pre-Construction</a><a href="services.html">Structural Design</a><a href="services.html">Full Construction</a><a href="services.html">Waterproofing</a><a href="services.html">Anti-Termite</a>
+      </div>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <a href="tel:+919380967065">+91 93809 67065</a>
+        <a href="mailto:prathyconstruction@gmail.com">prathyconstruction@gmail.com</a>
+        <a href="contact.html">Kanchipuram, Tamil Nadu</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Prathy Construction. All rights reserved.</p>
+      <p>Residential Construction Experts</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== NAVBAR ===== */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>50));
+const mobToggle=document.getElementById('mobToggle');
+const navLinks=document.getElementById('navLinks');
+mobToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* ===== FADE IN ===== */
+const fiObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fi').forEach(el=>fiObs.observe(el));
+
+/* ===== COUNTERS ===== */
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.count,suf=el.dataset.suffix||'';
+    let cur=0;const inc=target/60;
+    const t=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(t);}el.textContent=Math.floor(cur)+suf;},22);
+    cntObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cntObs.observe(el));
+
+/* ===== CANVAS ANIMATION ===== */
+const GOLD='#C8982F',GOLDL='#E0B94A',GOLDD='#A67C22',SKIN='#D4A870';
+const PHASES=[
+  {name:'Foundation',start:0,end:.15},
+  {name:'Walls',start:.15,end:.45},
+  {name:'Roof',start:.45,end:.62},
+  {name:'Windows & Door',start:.62,end:.78},
+  {name:'Finishing',start:.78,end:1},
+];
+const DURATION=11000;
+
+function easeOut(x){return 1-Math.pow(1-x,3);}
+function phase(from,to,val){return Math.max(0,Math.min(1,(val-from)/(to-from)));}
+
+const gc=document.getElementById('global-canvas');
+const gCtx=gc.getContext('2d');
+
+function resizeGC(){
+  const hero=document.getElementById('home');
+  const W=hero.offsetWidth,H=hero.offsetHeight;
+  gc.width=W*devicePixelRatio;
+  gc.height=H*devicePixelRatio;
+  gc.style.width=W+'px';
+  gc.style.height=H+'px';
+  gCtx.scale(devicePixelRatio,devicePixelRatio);
+}
+window.addEventListener('resize',resizeGC);
+resizeGC();
+
+let t=0,animT=0,startTime=null,loopTimer=null;
+let particles=[];
+
+function roundRect(c,x,y,w,h,r){
+  c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+  c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);
+  c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
+}
+
+function drawBg(W,H){
+  gCtx.clearRect(0,0,W,H);
+  gCtx.fillStyle='#000000';
+  gCtx.fillRect(0,0,W,H);
+}
+
+function drawFullScene(W,H,t,animT){
+  const cx=W*.68;
+  const gY=H*.88;
+  const s=Math.min(W,H)/700;
+  drawCrane(cx,gY,s,t,animT,gY,cx,W,H);
+  drawScaffold(cx,s,t,gY);
+  drawBuilding(cx,s,t,gY);
+  drawWorkers(cx,s,t,animT,gY,W,H);
+  drawMaterials(cx,s,t,animT,gY);
+  drawParticles(cx,s,t,animT,gY);
+}
+
+function drawCrane(cx,cy,s,t,aT,gY,_cx,W,H){
+  const cp=easeOut(phase(0,.1,t));if(cp<=0)return;
+  gCtx.save();gCtx.globalAlpha=cp*.85;
+  const bX=cx+220*s,topY=gY-420*s;
+  gCtx.strokeStyle='rgba(200,152,47,0.6)';gCtx.lineWidth=10*s;
+  gCtx.beginPath();gCtx.moveTo(bX,gY-14*s);gCtx.lineTo(bX,topY);gCtx.stroke();
+  gCtx.lineWidth=.8;gCtx.strokeStyle='rgba(200,152,47,0.2)';
+  for(let i=0;i<8;i++){
+    const y1=topY+i*52*s,y2=y1+52*s;
+    gCtx.beginPath();gCtx.moveTo(bX-6*s,y1);gCtx.lineTo(bX+6*s,y2);gCtx.stroke();
+    gCtx.beginPath();gCtx.moveTo(bX+6*s,y1);gCtx.lineTo(bX-6*s,y2);gCtx.stroke();
+  }
+  const jp=easeOut(phase(.04,.14,t));
+  gCtx.globalAlpha=cp*jp*.85;
+  gCtx.lineWidth=7*s;gCtx.strokeStyle='rgba(200,152,47,0.55)';
+  gCtx.beginPath();gCtx.moveTo(bX-170*s,topY+5*s);gCtx.lineTo(bX+60*s,topY+5*s);gCtx.stroke();
+  gCtx.lineWidth=5*s;gCtx.strokeStyle='rgba(200,152,47,0.4)';
+  gCtx.beginPath();gCtx.moveTo(bX,topY+5*s);gCtx.lineTo(bX+60*s,topY+5*s);gCtx.stroke();
+  gCtx.lineWidth=1;gCtx.strokeStyle='rgba(200,152,47,0.28)';
+  gCtx.beginPath();gCtx.moveTo(bX,topY);gCtx.lineTo(bX-170*s,topY+5*s);gCtx.stroke();
+  gCtx.beginPath();gCtx.moveTo(bX,topY);gCtx.lineTo(bX+60*s,topY+5*s);gCtx.stroke();
+  const hX=bX-90*s+Math.sin(aT*.7)*9*s;
+  const hoistLen=t<.65?160*s+Math.sin(aT*1.5)*15*s:40*s;
+  gCtx.lineWidth=1.2;gCtx.strokeStyle='rgba(200,152,47,0.35)';
+  gCtx.beginPath();gCtx.moveTo(hX,topY+5*s);gCtx.lineTo(hX,topY+hoistLen);gCtx.stroke();
+  gCtx.strokeStyle='rgba(200,152,47,0.6)';gCtx.lineWidth=2;
+  gCtx.beginPath();gCtx.arc(hX,topY+hoistLen+5*s,5*s,0,Math.PI*1.5);gCtx.stroke();
+  if(t>.08&&t<.65){
+    gCtx.fillStyle='rgba(200,152,47,0.25)';gCtx.strokeStyle='rgba(200,152,47,0.5)';gCtx.lineWidth=1.2;
+    roundRect(gCtx,hX-20*s,topY+hoistLen+10*s,40*s,18*s,2*s);gCtx.fill();gCtx.stroke();
+  }
+  gCtx.globalAlpha=cp*.85;
+  gCtx.fillStyle='rgba(200,152,47,0.35)';
+  gCtx.fillRect(bX-22*s,gY-20*s,44*s,20*s);
+  gCtx.restore();
+}
+
+function drawScaffold(cx,s,t,gY){
+  const sp=easeOut(phase(.07,.2,t));if(sp<=0)return;
+  gCtx.save();gCtx.globalAlpha=sp*.75;
+  const bW=300*s,bH=210*s,bX=cx-bW/2-25*s;
+  const sX=bX-62*s;
+  gCtx.strokeStyle='rgba(200,152,47,0.55)';gCtx.lineWidth=3*s;
+  gCtx.beginPath();gCtx.moveTo(sX,gY);gCtx.lineTo(sX,gY-bH-18*s);gCtx.stroke();
+  gCtx.beginPath();gCtx.moveTo(sX+52*s,gY);gCtx.lineTo(sX+52*s,gY-bH-18*s);gCtx.stroke();
+  [.28,.55,.8].forEach(l=>{
+    const pY=gY-bH*l;
+    gCtx.lineWidth=3*s;
+    gCtx.beginPath();gCtx.moveTo(sX-3*s,pY);gCtx.lineTo(sX+55*s,pY);gCtx.stroke();
+    gCtx.lineWidth=.8;gCtx.strokeStyle='rgba(200,152,47,0.18)';
+    gCtx.beginPath();gCtx.moveTo(sX-3*s,pY+5*s);gCtx.lineTo(sX+55*s,pY+5*s);gCtx.stroke();
+    gCtx.strokeStyle='rgba(200,152,47,0.55)';
+  });
+  gCtx.lineWidth=1;gCtx.strokeStyle='rgba(200,152,47,0.22)';
+  gCtx.beginPath();gCtx.moveTo(sX,gY-bH*.28);gCtx.lineTo(sX+52*s,gY-bH*.55);gCtx.stroke();
+  gCtx.beginPath();gCtx.moveTo(sX+52*s,gY-bH*.28);gCtx.lineTo(sX,gY-bH*.55);gCtx.stroke();
+  gCtx.restore();
+}
+
+function drawBuilding(cx,s,t,gY){
+  const bW=300*s,bH=210*s,bX=cx-bW/2-25*s,bY=gY-bH;
+  gCtx.save();
+  const fp=easeOut(phase(0,.15,t));
+  if(fp>0){
+    gCtx.globalAlpha=fp;
+    gCtx.fillStyle='rgba(200,152,47,0.5)';
+    roundRect(gCtx,bX-10*s,gY-20*s,bW+20*s,20*s,2*s);gCtx.fill();
+    gCtx.fillStyle='rgba(0,0,0,0.15)';
+    for(let i=0;i<6;i++){
+      const boff=i%2===0?0:8*s;
+      for(let j=0;j<5;j++){gCtx.fillRect(bX-10*s+j*((bW+20*s)/5)+boff,gY-18*s,((bW+20*s)/5)-2*s,8*s);}
+    }
+    gCtx.strokeStyle='rgba(0,0,0,0.1)';gCtx.lineWidth=.5;
+    gCtx.strokeRect(bX-10*s,gY-20*s,bW+20*s,20*s);
+  }
+  const wp=easeOut(phase(.15,.45,t));
+  if(wp>0){
+    gCtx.globalAlpha=wp;
+    gCtx.fillStyle='rgba(200,152,47,0.05)';
+    gCtx.fillRect(bX,bY,bW,bH);
+    gCtx.strokeStyle='rgba(200,152,47,0.6)';gCtx.lineWidth=2.5*s;
+    gCtx.strokeRect(bX,bY,bW,bH);
+    gCtx.strokeStyle='rgba(200,152,47,0.1)';gCtx.lineWidth=.6;
+    const rows=12;
+    for(let r=1;r<rows;r++){
+      const y=bY+r*(bH/rows);
+      gCtx.beginPath();gCtx.moveTo(bX,y);gCtx.lineTo(bX+bW,y);gCtx.stroke();
+    }
+    for(let r=0;r<rows;r++){
+      const y=bY+r*(bH/rows);
+      const offset=r%2===0?0:bW/8;
+      for(let c=0;c<8;c++){
+        const x=bX+c*(bW/8)+offset;
+        gCtx.beginPath();gCtx.moveTo(x,y);gCtx.lineTo(x,y+bH/rows);gCtx.stroke();
+      }
+    }
+    gCtx.fillStyle='rgba(200,152,47,0.5)';
+    gCtx.fillRect(bX,bY,14*s,bH);
+    gCtx.fillRect(bX+bW-14*s,bY,14*s,bH);
+    gCtx.fillStyle='rgba(200,152,47,0.18)';
+    gCtx.fillRect(bX+bW/2-5*s,bY,10*s,bH);
+  }
+  const rp=easeOut(phase(.45,.62,t));
+  if(rp>0){
+    gCtx.globalAlpha=rp;
+    const peakX=bX+bW/2,rPeak=bY-100*s,rL=bX-28*s,rR=bX+bW+28*s;
+    gCtx.fillStyle='rgba(200,152,47,0.06)';
+    gCtx.beginPath();gCtx.moveTo(rL,bY);gCtx.lineTo(peakX,rPeak);gCtx.lineTo(rR,bY);gCtx.closePath();gCtx.fill();
+    gCtx.strokeStyle='rgba(200,152,47,0.7)';gCtx.lineWidth=3*s;
+    gCtx.beginPath();gCtx.moveTo(rL,bY);gCtx.lineTo(peakX,rPeak);gCtx.lineTo(rR,bY);gCtx.stroke();
+    gCtx.strokeStyle='rgba(200,152,47,0.4)';gCtx.lineWidth=4*s;
+    gCtx.beginPath();gCtx.moveTo(rL-5*s,bY);gCtx.lineTo(rR+5*s,bY);gCtx.stroke();
+    gCtx.strokeStyle='rgba(200,152,47,0.12)';gCtx.lineWidth=.6;
+    for(let i=1;i<7;i++){
+      const ra=i/7,y=bY-(bY-rPeak)*ra,hw=(rR-rL)*(1-ra)/2;
+      gCtx.beginPath();gCtx.moveTo(peakX-hw,y);gCtx.lineTo(peakX+hw,y);gCtx.stroke();
+    }
+    gCtx.strokeStyle='rgba(200,152,47,0.3)';gCtx.lineWidth=.8;
+    for(let i=0;i<12;i++){
+      const ra=i/12,y=bY-(bY-rPeak)*ra,nextY=bY-(bY-rPeak)*((i+1)/12);
+      const hw=(rR-rL)*(1-ra)/2,nhw=(rR-rL)*(1-(i+1)/12)/2;
+      gCtx.beginPath();gCtx.moveTo(peakX-hw,y);gCtx.lineTo(peakX-nhw,nextY);gCtx.stroke();
+      gCtx.beginPath();gCtx.moveTo(peakX+hw,y);gCtx.lineTo(peakX+nhw,nextY);gCtx.stroke();
+    }
+    const chP=easeOut(phase(.55,.65,t));
+    gCtx.globalAlpha=rp*chP;
+    gCtx.fillStyle='rgba(200,152,47,0.42)';gCtx.strokeStyle='rgba(200,152,47,0.7)';gCtx.lineWidth=1.5;
+    gCtx.fillRect(peakX+40*s,rPeak+10*s,26*s,55*s);
+    gCtx.strokeRect(peakX+40*s,rPeak+10*s,26*s,55*s);
+    gCtx.fillStyle='rgba(200,152,47,0.28)';gCtx.fillRect(peakX+36*s,rPeak+7*s,34*s,6*s);gCtx.strokeRect(peakX+36*s,rPeak+7*s,34*s,6*s);
+    if(t>.7){
+      for(let i=0;i<3;i++){
+        const sy=rPeak+7*s-i*20*s-((animT*25)%20)*s;
+        const sr=4*s+i*3*s;
+        const sa=Math.max(0,.3-i*.1-(((animT*25)%20)/20)*.3);
+        gCtx.fillStyle=`rgba(200,152,47,${sa})`;
+        gCtx.beginPath();gCtx.arc(peakX+53*s,sy,sr,0,Math.PI*2);gCtx.fill();
+      }
+    }
+  }
+  const winP=easeOut(phase(.62,.78,t));
+  if(winP>0){
+    gCtx.globalAlpha=winP;
+    drawWindow(bX+30*s,bY+26*s,55*s,64*s,s);
+    drawWindow(bX+bW-85*s,bY+26*s,55*s,64*s,s);
+    const lowerWinP=easeOut(phase(.7,.82,t));
+    gCtx.globalAlpha=winP*lowerWinP;
+    drawWindow(bX+30*s,bY+108*s,55*s,58*s,s);
+    drawWindow(bX+bW-85*s,bY+108*s,55*s,58*s,s);
+    const dP=easeOut(phase(.68,.8,t));
+    gCtx.globalAlpha=winP*dP;
+    drawDoor(bX+bW/2-30*s,bY+bH-82*s,60*s,82*s,s);
+  }
+  gCtx.globalAlpha=1;
+  gCtx.restore();
+}
+
+function drawWindow(x,y,w,h,s){
+  gCtx.fillStyle='rgba(200,152,47,0.06)';
+  roundRect(gCtx,x,y,w,h,3*s);gCtx.fill();
+  gCtx.strokeStyle='rgba(200,152,47,0.72)';gCtx.lineWidth=2;
+  roundRect(gCtx,x,y,w,h,3*s);gCtx.stroke();
+  gCtx.strokeStyle='rgba(200,152,47,0.35)';gCtx.lineWidth=1;
+  gCtx.beginPath();gCtx.moveTo(x+w/2,y);gCtx.lineTo(x+w/2,y+h);gCtx.moveTo(x,y+h/2);gCtx.lineTo(x+w,y+h/2);gCtx.stroke();
+  gCtx.strokeStyle='rgba(200,152,47,0.5)';gCtx.lineWidth=2;
+  gCtx.beginPath();gCtx.moveTo(x-3*s,y+h);gCtx.lineTo(x+w+3*s,y+h);gCtx.stroke();
+}
+
+function drawDoor(x,y,w,h,s){
+  gCtx.fillStyle='rgba(200,152,47,0.1)';
+  roundRect(gCtx,x,y,w,h,3*s);gCtx.fill();
+  gCtx.strokeStyle='rgba(200,152,47,0.72)';gCtx.lineWidth=2;
+  roundRect(gCtx,x,y,w,h,3*s);gCtx.stroke();
+  gCtx.strokeStyle='rgba(200,152,47,0.45)';gCtx.lineWidth=1.5;
+  gCtx.beginPath();gCtx.arc(x+w/2,y+w/2,w/2,Math.PI,0);gCtx.stroke();
+  gCtx.strokeStyle='rgba(200,152,47,0.22)';gCtx.lineWidth=.8;
+  gCtx.beginPath();gCtx.moveTo(x+w/2,y);gCtx.lineTo(x+w/2,y+h);gCtx.stroke();
+  gCtx.fillStyle='rgba(200,152,47,0.3)';
+  gCtx.fillRect(x-5*s,y+h,w+10*s,6*s);
+  gCtx.beginPath();gCtx.arc(x+w-11*s,y+h*.52,3*s,0,Math.PI*2);gCtx.fillStyle='rgba(200,152,47,0.65)';gCtx.fill();
+}
+
+function drawWorkers(cx,s,t,aT,gY,W,H){
+  const bW=300*s,bX=cx-bW/2-25*s,bH=210*s;
+  const w1p=easeOut(phase(.14,.26,t));
+  if(w1p>0){gCtx.save();gCtx.globalAlpha=w1p;drawWorker(bX-38*s,gY-bH*.6-8*s,s*1.45,'yellow',aT,'hammer');gCtx.restore();}
+  const w2p=easeOut(phase(.09,.2,t));
+  if(w2p>0){
+    gCtx.save();gCtx.globalAlpha=w2p;
+    const wox=Math.sin(aT*1.8)*12*s;
+    drawWorker(cx-15*s+wox,gY-9*s,s*1.45,'orange',aT,'carry');
+    gCtx.restore();
+  }
+  const w3p=easeOut(phase(.62,.74,t));
+  if(w3p>0){gCtx.save();gCtx.globalAlpha=w3p;drawWorker(bX+bW+38*s,gY-38*s,s*1.45,'white',aT,'paint');gCtx.restore();}
+  const w4p=easeOut(phase(0,.12,t));
+  if(w4p>0){gCtx.save();gCtx.globalAlpha=w4p*.8;drawWorker(bX-140*s,gY-8*s,s*1.3,'yellow',aT,'survey');gCtx.restore();}
+}
+
+function drawWorker(wx,wy,s,helm,aT,action){
+  const r=9*s;
+  const hColors={yellow:'#E8B830',orange:'#E8A020',white:'#FFFFFF'};
+  const bColors={yellow:'#E8C030',orange:'#CC5500',white:'#2255AA'};
+  const hc=hColors[helm]||'#E8B830';
+  const bc=bColors[helm]||'#E8B830';
+  gCtx.save();
+  gCtx.fillStyle='rgba(0,0,0,0.22)';
+  gCtx.beginPath();gCtx.ellipse(wx,wy+3*s,14*s,4*s,0,0,Math.PI*2);gCtx.fill();
+  gCtx.fillStyle=hc;
+  gCtx.beginPath();gCtx.ellipse(wx,wy-r*2.4-4*s,r+4*s,5*s,0,Math.PI,0);gCtx.fill();
+  gCtx.beginPath();gCtx.ellipse(wx,wy-r*2.4-1*s,r+7*s,3*s,0,Math.PI,0);gCtx.fill();
+  gCtx.fillStyle=SKIN;
+  gCtx.beginPath();gCtx.arc(wx,wy-r*2.1,r,0,Math.PI*2);gCtx.fill();
+  gCtx.fillStyle='rgba(40,40,40,0.85)';
+  gCtx.beginPath();gCtx.arc(wx-3*s,wy-r*2.4,1.5*s,0,Math.PI*2);gCtx.fill();
+  gCtx.beginPath();gCtx.arc(wx+3*s,wy-r*2.4,1.5*s,0,Math.PI*2);gCtx.fill();
+  gCtx.strokeStyle='rgba(100,50,20,0.6)';gCtx.lineWidth=1*s;
+  gCtx.beginPath();gCtx.arc(wx,wy-r*1.9,2.5*s,0.1,Math.PI-.1);gCtx.stroke();
+  gCtx.fillStyle=bc;
+  roundRect(gCtx,wx-8*s,wy-r*1.0,16*s,24*s,3*s);gCtx.fill();
+  gCtx.fillStyle='rgba(255,215,0,0.5)';gCtx.fillRect(wx-8*s,wy-r*1.0+14*s,16*s,3*s);
+  gCtx.fillStyle='#2A3050';
+  gCtx.fillRect(wx-7*s,wy+8*s,6*s,26*s);
+  gCtx.fillRect(wx+1*s,wy+8*s,6*s,26*s);
+  gCtx.fillStyle='#1a1a1a';
+  gCtx.fillRect(wx-8*s,wy+32*s,9*s,6*s);
+  gCtx.fillRect(wx+1*s,wy+32*s,9*s,6*s);
+  gCtx.lineWidth=5*s;gCtx.strokeStyle=SKIN;gCtx.lineCap='round';
+  if(action==='hammer'){
+    gCtx.beginPath();gCtx.moveTo(wx-8*s,wy-r*.7);gCtx.lineTo(wx-14*s,wy+12*s);gCtx.stroke();
+    const sw=Math.sin(aT*4)*.9;
+    gCtx.save();gCtx.translate(wx+8*s,wy-r*.7);gCtx.rotate(sw);
+    gCtx.beginPath();gCtx.moveTo(0,0);gCtx.lineTo(16*s,-12*s);gCtx.stroke();
+    gCtx.fillStyle='#666';gCtx.fillRect(14*s,-20*s,5*s,12*s);
+    gCtx.fillStyle='#444';gCtx.fillRect(10*s,-23*s,13*s,7*s);
+    gCtx.restore();
+    if(Math.sin(aT*4)<-.7){
+      for(let i=0;i<4;i++){
+        const a=Math.PI*2*i/4+aT;
+        gCtx.fillStyle='rgba(255,220,50,0.8)';
+        gCtx.beginPath();gCtx.arc(wx+24*s+Math.cos(a)*6*s,wy-r*1.2+Math.sin(a)*5*s,2*s,0,Math.PI*2);gCtx.fill();
+      }
+    }
+  } else if(action==='carry'){
+    gCtx.beginPath();gCtx.moveTo(wx-8*s,wy-r*.7);gCtx.lineTo(wx-22*s,wy-r*1.1);gCtx.stroke();
+    gCtx.beginPath();gCtx.moveTo(wx+8*s,wy-r*.7);gCtx.lineTo(wx+22*s,wy-r*1.1);gCtx.stroke();
+    gCtx.fillStyle='rgba(200,152,47,0.45)';
+    gCtx.fillRect(wx-26*s,wy-r*1.5,52*s,6*s);
+    for(let i=0;i<4;i++){gCtx.fillRect(wx-24*s+i*13*s,wy-r*1.5-8*s,11*s,7*s);}
+    gCtx.strokeStyle='rgba(200,152,47,0.6)';gCtx.lineWidth=.8;gCtx.strokeRect(wx-26*s,wy-r*1.5,52*s,6*s);
+  } else if(action==='paint'){
+    gCtx.beginPath();gCtx.moveTo(wx-8*s,wy-r*.7);gCtx.lineTo(wx-16*s,wy+12*s);gCtx.stroke();
+    gCtx.fillStyle='rgba(200,152,47,0.35)';gCtx.fillRect(wx-22*s,wy+10*s,11*s,11*s);
+    const ps=Math.sin(aT*2.5)*.6;
+    gCtx.save();gCtx.translate(wx+8*s,wy-r*.7);gCtx.rotate(ps);
+    gCtx.beginPath();gCtx.moveTo(0,0);gCtx.lineTo(20*s,-13*s);gCtx.stroke();
+    gCtx.fillStyle=GOLD;gCtx.fillRect(19*s,-19*s,10*s,5*s);
+    gCtx.fillStyle='rgba(200,152,47,0.3)';gCtx.fillRect(19*s,-13*s,10*s,3*s);
+    gCtx.restore();
+  } else if(action==='survey'){
+    gCtx.beginPath();gCtx.moveTo(wx-8*s,wy-r*.7);gCtx.lineTo(wx-16*s,wy-r*1.3);gCtx.stroke();
+    gCtx.beginPath();gCtx.moveTo(wx+8*s,wy-r*.7);gCtx.lineTo(wx+18*s,wy-r*1.4);gCtx.stroke();
+    gCtx.fillStyle='rgba(200,152,47,0.5)';gCtx.beginPath();gCtx.arc(wx+20*s,wy-r*1.4,7*s,0,Math.PI*2);gCtx.fill();
+    gCtx.strokeStyle='rgba(200,152,47,0.8)';gCtx.lineWidth=1;gCtx.stroke();
+    gCtx.lineWidth=2;gCtx.strokeStyle='rgba(200,152,47,0.4)';
+    gCtx.beginPath();gCtx.moveTo(wx+20*s,wy-r*1.4+7*s);gCtx.lineTo(wx+10*s,wy+34*s);gCtx.stroke();
+    gCtx.beginPath();gCtx.moveTo(wx+20*s,wy-r*1.4+7*s);gCtx.lineTo(wx+20*s,wy+34*s);gCtx.stroke();
+    gCtx.beginPath();gCtx.moveTo(wx+20*s,wy-r*1.4+7*s);gCtx.lineTo(wx+30*s,wy+34*s);gCtx.stroke();
+  }
+  gCtx.restore();
+}
+
+function drawMaterials(cx,s,t,aT,gY){
+  const mp=easeOut(phase(0,.08,t));if(mp<=0)return;
+  const bW=300*s,bX=cx-bW/2-25*s;
+  gCtx.save();gCtx.globalAlpha=mp;
+  const bsX=bX-130*s;
+  for(let row=0;row<5;row++){
+    gCtx.fillStyle=`rgba(200,152,47,${.38-row*.05})`;
+    const boff=row%2===0?0:7*s;
+    for(let col=0;col<4;col++){
+      roundRect(gCtx,bsX+col*24*s+boff,gY-(row+1)*13*s,22*s,12*s,1*s);gCtx.fill();
+      gCtx.strokeStyle='rgba(0,0,0,0.12)';gCtx.lineWidth=.4;gCtx.stroke();
+    }
+  }
+  const cmX=cx+290*s;
+  gCtx.fillStyle='rgba(200,152,47,0.25)';
+  gCtx.beginPath();gCtx.ellipse(cmX,gY-36*s,24*s,30*s,-.25,0,Math.PI*2);gCtx.fill();
+  gCtx.strokeStyle='rgba(200,152,47,0.5)';gCtx.lineWidth=1.5;gCtx.stroke();
+  gCtx.save();gCtx.translate(cmX,gY-36*s);gCtx.rotate(aT*2.5);
+  gCtx.strokeStyle='rgba(200,152,47,0.25)';gCtx.lineWidth=.8;
+  for(let i=0;i<5;i++){
+    gCtx.beginPath();gCtx.moveTo(0,0);gCtx.lineTo(Math.cos(i*Math.PI*2/5)*22*s,Math.sin(i*Math.PI*2/5)*22*s);gCtx.stroke();
+  }
+  gCtx.restore();
+  gCtx.strokeStyle='rgba(200,152,47,0.35)';gCtx.lineWidth=3*s;
+  gCtx.beginPath();gCtx.moveTo(cmX-12*s,gY-6*s);gCtx.lineTo(cmX-18*s,gY);gCtx.stroke();
+  gCtx.beginPath();gCtx.moveTo(cmX+12*s,gY-6*s);gCtx.lineTo(cmX+18*s,gY);gCtx.stroke();
+  const sX=cx-280*s;
+  gCtx.fillStyle='rgba(200,152,47,0.15)';
+  gCtx.beginPath();gCtx.ellipse(sX,gY-2*s,40*s,14*s,0,Math.PI,0);gCtx.fill();
+  gCtx.beginPath();gCtx.ellipse(sX,gY-2*s,40*s,14*s,0,Math.PI,0);
+  gCtx.strokeStyle='rgba(200,152,47,0.28)';gCtx.lineWidth=1;gCtx.stroke();
+  gCtx.restore();
+}
+
+function drawParticles(cx,s,t,aT,gY){
+  const bW=300*s,bX=cx-bW/2-25*s;
+  if(t>0&&t<.92&&Math.random()<.14){
+    particles.push({
+      x:bX+Math.random()*bW,y:gY-Math.random()*210*s,
+      vx:(Math.random()-.5)*1.4,vy:-Math.random()*1.4-.5,
+      life:1,size:Math.random()*2.5+.7,
+      type:Math.random()>.4?'dust':'spark'
+    });
+  }
+  gCtx.save();
+  particles=particles.filter(p=>p.life>0);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.life-=.014;p.vy+=.025;
+    if(p.type==='spark'){gCtx.fillStyle=`rgba(255,215,0,${p.life*.75})`;}
+    else{gCtx.fillStyle=`rgba(200,152,47,${p.life*.2})`;}
+    gCtx.beginPath();gCtx.arc(p.x,p.y,p.size*(p.type==='spark'?1.6:3),0,Math.PI*2);gCtx.fill();
+  });
+  gCtx.restore();
+}
+
+function updateHUD(t){
+  const pct=Math.round(t*100);
+  const fill=document.getElementById('prog-fill');
+  const pctEl=document.getElementById('prog-pct');
+  if(fill)fill.style.width=pct+'%';
+  if(pctEl)pctEl.textContent=pct+'%';
+  let cur=0;
+  for(let i=0;i<PHASES.length;i++){if(t>=PHASES[i].start)cur=i;}
+  const pName=document.getElementById('phase-name');
+  if(pName)pName.textContent=PHASES[cur].name;
+  for(let i=0;i<5;i++){
+    const d=document.getElementById('pd'+i);
+    if(!d)continue;
+    d.classList.remove('active','done');
+    if(i===cur)d.classList.add('active');
+    else if(i<cur)d.classList.add('done');
+  }
+}
+
+function frame(now){
+  if(!startTime)startTime=now;
+  const elapsed=now-startTime;
+  t=Math.min(elapsed/DURATION,1);
+  animT=elapsed/1000;
+  if(t>=1&&!loopTimer){loopTimer=setTimeout(()=>{startTime=null;loopTimer=null;t=0;particles=[];},2800);}
+  const hero=document.getElementById('home');
+  const W=hero.offsetWidth,H=hero.offsetHeight;
+  drawBg(W,H);
+  drawFullScene(W,H,t,animT);
+  updateHUD(t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

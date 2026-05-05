@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Process | Prathy Construction</title>
+<meta name="description" content="A structured, transparent 5-stage approach — from the first land survey to final handover. 1000 sq.ft delivered in 10 months.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ── PAGE HERO — match services grid+glow background ── */
+  .page-hero {
+    background: #0a0a0a;
+  }
+  .page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,152,47,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,152,47,0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: moveGrid 20s linear infinite;
+    z-index: 0;
+  }
+  .page-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(200,152,47,0.15), transparent 60%);
+    z-index: 0;
+  }
+  @keyframes moveGrid {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 60px 60px, 60px 60px; }
+  }
+
+  /* ── HERO BADGE (process-specific) ── */
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 24px;
+    background: var(--accent-glow); border: 1px solid rgba(200,152,47,0.25);
+    padding: 10px 22px; border-radius: 40px;
+    font-size: 0.78rem; font-weight: 700; color: var(--accent); letter-spacing: 1px;
+  }
+  .hero-badge::before { content: "●"; font-size: 0.5rem; animation: pulse 2s infinite; }
+
+  /* ── PROCESS SECTION ── */
+  .process-section { padding: 90px 0 60px; }
+
+  /* ── TIMELINE ── */
+  .timeline-wrap { margin-top: 70px; display: flex; flex-direction: column; gap: 24px; }
+
+  /* All entries: image LEFT, connector MIDDLE, content RIGHT — no zigzag */
+  .timeline-entry {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: stretch;
+    min-height: 240px;
+    position: relative;
+  }
+
+  /* ── CONNECTOR (wider to fit stage label + circle) ── */
+  .tl-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .tl-line-top { flex: 1; width: 2px; background: linear-gradient(to bottom, transparent, rgba(200,152,47,0.4)); }
+  .tl-line-bot { flex: 1; width: 2px; background: linear-gradient(to bottom, rgba(200,152,47,0.4), transparent); }
+
+  /* Node = label + circle stacked */
+  .tl-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .tl-stage-label {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--accent-glow);
+    border: 1px solid rgba(200,152,47,0.25);
+    padding: 4px 10px;
+    border-radius: 20px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .timeline-entry:hover .tl-stage-label {
+    background: rgba(200,152,47,0.2);
+    border-color: rgba(200,152,47,0.5);
+  }
+  .tl-dot-wrap {
+    width: 52px; height: 52px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg); border: 2px solid var(--accent); border-radius: 50%;
+    font-family: var(--font-display); font-size: 1.1rem; color: var(--accent);
+    transition: background 0.3s, color 0.3s;
+  }
+  .timeline-entry:hover .tl-dot-wrap { background: var(--accent); color: #000; }
+
+  /* ── CONTENT PANEL (always on right) ── */
+  .tl-content {
+    padding: 48px 52px;
+    display: flex; flex-direction: column; justify-content: center;
+    border: 1px solid var(--border); background: var(--bg-card);
+    transition: border-color 0.35s, background 0.35s;
+    position: relative; overflow: hidden;
+  }
+  .timeline-entry:first-child .tl-content { border-radius: 0 20px 0 0; }
+  .timeline-entry:last-child  .tl-content { border-radius: 0 0 20px 0; }
+
+  .tl-content::before {
+    content: attr(data-num);
+    position: absolute; right: 28px; bottom: -20px;
+    font-family: var(--font-display); font-size: 9rem; color: rgba(200,152,47,0.05);
+    line-height: 1; pointer-events: none; transition: color 0.35s;
+  }
+  .timeline-entry:hover .tl-content { border-color: rgba(200,152,47,0.3); background: var(--bg-card2); }
+  .timeline-entry:hover .tl-content::before { color: rgba(200,152,47,0.09); }
+
+  .tl-label { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+  .tl-title { font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.4rem); letter-spacing: 2px; margin-bottom: 16px; line-height: 1.1; }
+  .tl-desc { font-size: 0.88rem; color: var(--secondary); line-height: 1.8; max-width: 480px; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tl-tag {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    padding: 5px 13px; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 600; color: var(--muted);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .timeline-entry:hover .tl-tag { border-color: rgba(200,152,47,0.2); color: var(--secondary); }
+  .tl-duration {
+    margin-top: 22px; display: inline-block;
+    background: var(--accent-glow); border: 1px solid rgba(200,152,47,0.2);
+    padding: 8px 18px; border-radius: 8px;
+    font-size: 0.75rem; font-weight: 700; color: var(--accent); letter-spacing: 0.5px; width: fit-content;
+  }
+
+  /* ── SUMMARY STRIP ── */
+  .summary-section { padding: 60px 0; }
+  .summary-strip {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; display: grid; grid-template-columns: repeat(3,1fr);
+    margin-top: 36px; overflow: hidden; position: relative;
+  }
+  .summary-strip::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--accent));
+  }
+  .summary-item { padding: 40px 44px; border-right: 1px solid var(--border); }
+  .summary-item:last-child { border-right: none; }
+  .summary-label { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 10px; }
+  .summary-value { font-family: var(--font-display); font-size: 3rem; letter-spacing: 2px; }
+  .summary-sub { font-size: 0.82rem; color: var(--secondary); margin-top: 4px; }
+
+  /* ── STAGE TABLE ── */
+  .table-section { padding: 40px 0 60px; }
+  .stage-table { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-top: 36px; }
+  .table-head { display: grid; grid-template-columns: 60px 200px 1fr 160px; background: rgba(200,152,47,0.07); border-bottom: 1px solid var(--border); padding: 16px 32px; }
+  .table-head span { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+  .table-row { display: grid; grid-template-columns: 60px 200px 1fr 160px; padding: 20px 32px; border-bottom: 1px solid rgba(255,255,255,0.03); align-items: center; transition: background 0.25s; }
+  .table-row:last-child { border-bottom: none; }
+  .table-row:hover { background: rgba(200,152,47,0.04); }
+  .row-num { font-family: var(--font-display); font-size: 1.6rem; color: rgba(200,152,47,0.3); }
+  .row-name { font-weight: 700; font-size: 0.88rem; }
+  .row-desc { font-size: 0.84rem; color: var(--secondary); }
+  .row-time { font-size: 0.74rem; font-weight: 700; color: var(--accent); background: var(--accent-glow); border: 1px solid rgba(200,152,47,0.15); padding: 5px 14px; border-radius: 6px; width: fit-content; }
+
+  /* ── CTA ── */
+  .cta-section { padding: 90px 0 100px; text-align: center; position: relative; }
+  .cta-section::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1px; height: 60px; background: linear-gradient(to bottom, var(--border), var(--accent)); }
+  .cta-section h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: 3px; }
+  .cta-section h2 span { color: var(--accent); }
+  .cta-section p { color: var(--secondary); margin: 16px auto 36px; max-width: 440px; line-height: 1.75; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #000; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; padding: 16px 40px; border-radius: 10px; text-decoration: none; border: none; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+  .btn:hover { background: var(--accent-light); transform: translateY(-2px); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes moveGrid { from { background-position: 0 0, 0 0; } to { background-position: 60px 60px, 60px 60px; } }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .timeline-entry { grid-template-columns: 1fr; min-height: auto; }
+    .tl-connector { flex-direction: row; height: 60px; width: 100%; }
+    .tl-line-top, .tl-line-bot { flex: 1; width: auto; height: 2px; background: linear-gradient(to right, transparent, var(--accent)); }
+    .tl-line-bot { background: linear-gradient(to right, var(--accent), transparent); }
+    .tl-node { flex-direction: row; gap: 8px; }
+    .tl-stage-label { font-size: 0.55rem; padding: 3px 8px; }
+    .tl-image-inner { min-height: 200px; }
+    .tl-image { min-height: 200px; border-radius: 16px 16px 0 0 !important; }
+    .tl-content { padding: 32px 28px; border-radius: 0 0 16px 16px !important; }
+    .summary-strip { grid-template-columns: 1fr; }
+    .summary-item { border-right: none; border-bottom: 1px solid var(--border); padding: 28px; }
+    .table-head, .table-row { grid-template-columns: 40px 1fr; }
+    .table-head span:nth-child(3), .table-head span:nth-child(4), .row-desc, .row-time { display: none; }
+  }
+  @media (max-width: 600px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="index.html" class="logo"><img src="logo.png" alt="Prathy Construction"></a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="process.html" class="active">Process</a>
+      <a href="contact.html" class="nav-cta">Get Quote</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── PAGE HERO ── -->
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span class="sep">/</span> <span>Process</span></div>
+    <h1>OUR <span>PROCESS</span></h1>
+    <p>A structured, transparent 5-stage approach — from the first land survey to final handover. 1000 sq.ft delivered in 10 months.</p>
+    <div class="hero-badge">5 Stages &nbsp;·&nbsp; 10 Months &nbsp;·&nbsp; 100% Responsibility</div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- ── PROCESS TIMELINE ── -->
+  <section class="process-section">
+    <div class="section-eyebrow">Step By Step</div>
+    <div class="section-title">HOW WE <span>BUILD</span> YOUR HOME</div>
+    <div class="section-desc">Each stage is clearly defined so you always know what's happening and what comes next.</div>
+
+    <div class="timeline-wrap">
+
+      <!-- STAGE 01 -->
+      <div class="timeline-entry">
+        <div class="tl-connector">
+          <div class="tl-line-top"></div>
+          <div class="tl-node">
+            <span class="tl-stage-label">STAGE 01</span>
+            <div class="tl-dot-wrap">01</div>
+          </div>
+          <div class="tl-line-bot"></div>
+        </div>
+        <div class="tl-content" data-num="01">
+          <div class="tl-label">Stage 01</div>
+          <div class="tl-title">PRE-APPROVAL</div>
+          <div class="tl-desc">Before any construction begins, we handle all the legal groundwork — land survey, vacant land tax, DTCP approval, and building plan approval. This ensures your project is fully compliant from day one.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Land Survey</span>
+            <span class="tl-tag">VLT</span>
+            <span class="tl-tag">DTCP Approval</span>
+            <span class="tl-tag">Plan Approval</span>
+          </div>
+          <div class="tl-duration">Approx. 1–2 Months</div>
+        </div>
+      </div>
+
+      <!-- STAGE 02 -->
+      <div class="timeline-entry">
+        <div class="tl-connector">
+          <div class="tl-line-top"></div>
+          <div class="tl-node">
+            <span class="tl-stage-label">STAGE 02</span>
+            <div class="tl-dot-wrap">02</div>
+          </div>
+          <div class="tl-line-bot"></div>
+        </div>
+        <div class="tl-content" data-num="02">
+          <div class="tl-label">Stage 02</div>
+          <div class="tl-title">LEGAL & DESIGN</div>
+          <div class="tl-desc">We finalize the construction agreement between you and our team, prepare detailed structural drawings, and execute the modular design for your home — everything locked in before a single brick is laid.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Agreement</span>
+            <span class="tl-tag">Structural Drawings</span>
+            <span class="tl-tag">Modular Design</span>
+          </div>
+          <div class="tl-duration">Approx. 2–3 Weeks</div>
+        </div>
+      </div>
+
+      <!-- STAGE 03 -->
+      <div class="timeline-entry">
+        <div class="tl-connector">
+          <div class="tl-line-top"></div>
+          <div class="tl-node">
+            <span class="tl-stage-label">STAGE 03</span>
+            <div class="tl-dot-wrap">03</div>
+          </div>
+          <div class="tl-line-bot"></div>
+        </div>
+        <div class="tl-content" data-num="03">
+          <div class="tl-label">Stage 03</div>
+          <div class="tl-title">UTILITIES SETUP</div>
+          <div class="tl-desc">Before the main construction starts, we set up all essential utilities — borewell drilling, temporary electricity connection, drainage connection, and drinking water supply. Your site is fully ready.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Borewell</span>
+            <span class="tl-tag">EB Connection</span>
+            <span class="tl-tag">Drainage</span>
+            <span class="tl-tag">Water Setup</span>
+          </div>
+          <div class="tl-duration">Approx. 2–4 Weeks</div>
+        </div>
+      </div>
+
+      <!-- STAGE 04 -->
+      <div class="timeline-entry">
+        <div class="tl-connector">
+          <div class="tl-line-top"></div>
+          <div class="tl-node">
+            <span class="tl-stage-label">STAGE 04</span>
+            <div class="tl-dot-wrap">04</div>
+          </div>
+          <div class="tl-line-bot"></div>
+        </div>
+        <div class="tl-content" data-num="04">
+          <div class="tl-label">Stage 04</div>
+          <div class="tl-title">FOUNDATION TO COMPLETION</div>
+          <div class="tl-desc">The main construction phase — from foundation work through plinth level (2 ft), slab work (10 ft height), to full building construction. This is the core of the project, handled with precision and quality materials.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Foundation</span>
+            <span class="tl-tag">Plinth (2 ft)</span>
+            <span class="tl-tag">Slab (10 ft)</span>
+            <span class="tl-tag">Full Build</span>
+          </div>
+          <div class="tl-duration">Approx. 6–7 Months</div>
+        </div>
+      </div>
+
+      <!-- STAGE 05 -->
+      <div class="timeline-entry">
+        <div class="tl-connector">
+          <div class="tl-line-top"></div>
+          <div class="tl-node">
+            <span class="tl-stage-label">STAGE 05</span>
+            <div class="tl-dot-wrap">05</div>
+          </div>
+          <div class="tl-line-bot"></div>
+        </div>
+        <div class="tl-content" data-num="05">
+          <div class="tl-label">Stage 05</div>
+          <div class="tl-title">FINISHING & PROTECTION</div>
+          <div class="tl-desc">The final phase — parapet wall construction, cool roof tiles, staircase structure, anti-termite treatment, crack treatment, full waterproofing, and leakage protection. Your home, protected for decades.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Parapet Wall</span>
+            <span class="tl-tag">Cool Tiles</span>
+            <span class="tl-tag">Staircase</span>
+            <span class="tl-tag">Anti-Termite</span>
+            <span class="tl-tag">Waterproofing</span>
+          </div>
+          <div class="tl-duration">Final Phase</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── SUMMARY STRIP ── -->
+  <section class="summary-section">
+    <div class="section-eyebrow">Project Overview</div>
+    <div class="section-title">AT A <span>GLANCE</span></div>
+    <div class="summary-strip">
+      <div class="summary-item">
+        <div class="summary-label">Total Area</div>
+        <div class="summary-value">1000 SQ.FT</div>
+        <div class="summary-sub">Standard residential project</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Timeline</div>
+        <div class="summary-value">10 MONTHS</div>
+        <div class="summary-sub">Estimated completion time</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-label">Responsibility</div>
+        <div class="summary-value">100%</div>
+        <div class="summary-sub">Full construction ownership</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STAGE TABLE ── -->
+  <section class="table-section">
+    <div class="section-eyebrow">Quick Reference</div>
+    <div class="section-title">ALL <span>STAGES</span></div>
+    <div class="stage-table">
+      <div class="table-head">
+        <span>#</span>
+        <span>Stage</span>
+        <span>Description</span>
+        <span>Duration</span>
+      </div>
+      <div class="table-row">
+        <div class="row-num">01</div>
+        <div class="row-name">Pre-Approval</div>
+        <div class="row-desc">Survey, VLT, DTCP, Plan Approval — full legal clearance</div>
+        <div class="row-time">1–2 Months</div>
+      </div>
+      <div class="table-row">
+        <div class="row-num">02</div>
+        <div class="row-name">Legal & Design</div>
+        <div class="row-desc">Agreement, structural drawings, modular design finalization</div>
+        <div class="row-time">2–3 Weeks</div>
+      </div>
+      <div class="table-row">
+        <div class="row-num">03</div>
+        <div class="row-name">Utilities Setup</div>
+        <div class="row-desc">Borewell, EB connection, drainage, drinking water</div>
+        <div class="row-time">2–4 Weeks</div>
+      </div>
+      <div class="table-row">
+        <div class="row-num">04</div>
+        <div class="row-name">Construction</div>
+        <div class="row-desc">Foundation → Plinth (2 ft) → Slab (10 ft) → Full Building</div>
+        <div class="row-time">6–7 Months</div>
+      </div>
+      <div class="table-row">
+        <div class="row-num">05</div>
+        <div class="row-name">Finishing</div>
+        <div class="row-desc">Parapet, cool tiles, staircase, termite treatment, waterproofing</div>
+        <div class="row-time">Final Phase</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="cta-section">
+    <h2>READY TO <span>START</span>?</h2>
+    <p>Let's discuss your project. Get a free consultation and a detailed quotation.</p>
+    <a href="contact.html" class="btn">Get Free Quote ↗</a>
+  </section>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="logo.png" alt="Prathy Construction"></a>
+        <p>Your trusted residential construction partner. Quality homes built with transparency and full responsibility.</p>
+        <div class="footer-social">
+          <!-- <a href="#"></a><a href="#">📸</a><a href="#">🎬</a><a href="#">💬</a>-->
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>PAGES</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>SERVICES</h4>
+        <a href="services.html">Pre-Construction</a>
+        <a href="services.html">Structural Design</a>
+        <a href="services.html">Full Construction</a>
+        <a href="services.html">Waterproofing</a>
+      </div>
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <a href="tel:+919380967065">+91 93809 67065</a>
+        <a href="mailto:prathyconstruction@gmail.com">prathyconstruction@gmail.com</a>
+        <a href="contact.html">Kanchipuram, Tamil Nadu</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Prathy Construction. All rights reserved.</p>
+      <p>Residential Construction Experts</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.background = window.scrollY > 40
+      ? 'rgba(10,10,10,0.97)'
+      : 'rgba(10,10,10,0.85)';
+  });
+</script>
+
+</body>
+</html>

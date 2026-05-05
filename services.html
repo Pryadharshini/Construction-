@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Prathy Construction</title>
+  <meta name="description" content="Explore our complete residential construction services — from land survey and DTCP approval to full building construction and waterproofing.">
+  <link rel="icon" href="logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+
+    /* ============================
+       SERVICES BENTO GRID
+    ============================ */
+    .services-intro {
+      margin-bottom: 0;
+    }
+    .services-bento-section {
+      padding: 80px 0 100px;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    /* Featured card - spans 2 rows */
+    .bento-featured {
+      grid-row: span 2;
+      background: #111;
+      border: 1px solid rgba(200,152,47,0.2);
+      border-radius: 16px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bento-featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    }
+    .bento-featured-num {
+      position: absolute;
+      bottom: -10px;
+      right: 20px;
+      font-family: var(--font-display);
+      font-size: 9rem;
+      color: rgba(200,152,47,0.08);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .core-badge {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid rgba(200,152,47,0.5);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      width: fit-content;
+    }
+    .bento-featured h3 {
+      font-family: var(--font-display, 'Bebas Neue');
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .bento-featured > p {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .bento-bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bento-bullet-list li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bento-bullet-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      min-width: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Stats wrapper - two mini stat cards */
+    .bento-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-card {
+      background: #111;
+      border: 1px solid rgba(200,152,47,0.15);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .stat-card .stat-value {
+      font-family: var(--font-display, 'Bebas Neue');
+      font-size: 2.6rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-card .stat-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+    }
+
+    /* Standard service card */
+    .bento-card {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.2s;
+    }
+    .bento-card:hover {
+      border-color: rgba(200,152,47,0.25);
+      transform: translateY(-2px);
+    }
+    .bento-card-num {
+      position: absolute;
+      bottom: 10px; right: 20px;
+      font-family: var(--font-display, 'Bebas Neue');
+      font-size: 5rem;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+    .bento-card-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .bento-card h3 {
+      font-family: var(--font-display, 'Bebas Neue');
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .bento-card > p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    /* Additional works / compact card style */
+    .bento-card.compact .bento-card-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bento-card.compact h3 {
+      font-size: 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* Standard Inclusions card */
+    .bento-inclusions {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color 0.3s;
+    }
+    .bento-inclusions:hover { border-color: rgba(200,152,47,0.2); }
+    .inclusions-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .inclusion-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .inclusion-pill {
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 30px;
+      padding: 7px 16px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .inclusion-pill:hover {
+      border-color: rgba(200,152,47,0.4);
+      color: var(--accent);
+    }
+
+    /* CTA Card */
+    .bento-cta {
+      background: var(--accent);
+      border-radius: 16px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .bento-cta h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #000;
+      line-height: 1.3;
+    }
+    .bento-cta p {
+      font-size: 0.83rem;
+      color: rgba(0,0,0,0.65);
+      line-height: 1.55;
+    }
+    .btn-cta-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #000;
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      width: fit-content;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-cta-dark:hover { background: #1a1a1a; transform: translateY(-1px); }
+
+
+    /* ============================
+       PROCESS STEPPER SECTION
+    ============================ */
+    .process-section {
+      background: #0a0a0a;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 80px 0 100px;
+    }
+    .process-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .process-header h2 {
+      font-family: var(--font-display, 'Bebas Neue');
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: 2px;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .process-header h2 span { color: var(--accent); }
+    .process-header-right {
+      max-width: 260px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* Phase Tabs */
+    .phase-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .phase-tab {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      user-select: none;
+    }
+    .phase-tab .tab-num {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.3);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .phase-tab .tab-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+    }
+    .phase-tab.active {
+      background: rgba(200,152,47,0.08);
+      border-color: rgba(200,152,47,0.35);
+    }
+    .phase-tab.active .tab-num { color: var(--accent); }
+    .phase-tab.active .tab-name { color: #fff; }
+    .phase-tab:hover:not(.active) {
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    /* Phase Content */
+    .phase-content-area {
+      display: grid;
+      grid-template-columns: 5fr 4fr;
+      gap: 16px;
+      min-height: 360px;
+    }
+    .phase-left {
+      background: #111;
+      border: 1px solid rgba(200,152,47,0.2);
+      border-radius: 16px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phase-left::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .phase-left-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .phase-left h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .phase-left > p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 400px;
+    }
+    .phase-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .phase-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .phase-item-dot {
+      width: 7px; height: 7px;
+      min-width: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .phase-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .phase-info-card {
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 28px;
+      flex: 1;
+    }
+    .phase-info-card .info-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .phase-info-card .info-value {
+      font-family: var(--font-display, 'Bebas Neue');
+      font-size: 2.6rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .phase-info-card .info-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+    }
+    .phase-info-card .info-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .phase-info-card .info-body {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+    }
+
+    /* Phase Navigation */
+    .phase-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+    .phase-nav-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 12px 24px;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .phase-nav-btn:hover:not(:disabled) {
+      border-color: rgba(200,152,47,0.4);
+      color: var(--accent);
+    }
+    .phase-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+    .phase-nav-btn.next {
+      background: rgba(200,152,47,0.08);
+      border-color: rgba(200,152,47,0.3);
+      color: var(--accent);
+    }
+    .phase-nav-btn.next:hover { background: rgba(200,152,47,0.15); }
+
+    .phase-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .phase-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .phase-dot.active {
+      background: var(--accent);
+      width: 20px;
+      border-radius: 4px;
+    }
+
+    .phase-panel { display: none; }
+    .phase-panel.active { display: contents; }
+
+    /* Scroll down hint */
+    .scroll-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scroll-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .scroll-btn:hover { border-color: rgba(200,152,47,0.4); }
+
+    /* ============================
+       PAGE HERO
+    ============================ */
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200,152,47,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,152,47,0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: moveGrid 20s linear infinite;
+      z-index: 0;
+    }
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(200,152,47,0.15), transparent 60%);
+      z-index: 0;
+    }
+    .page-hero .container { position: relative; z-index: 2; }
+    @keyframes moveGrid {
+      from { background-position: 0 0, 0 0; }
+      to   { background-position: 60px 60px, 60px 60px; }
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 900px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .bento-featured { grid-row: span 1; min-height: 320px; }
+      .phase-tabs { grid-template-columns: repeat(3, 1fr); }
+      .phase-content-area { grid-template-columns: 1fr; }
+      .process-header-right { text-align: left; max-width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .phase-tabs { grid-template-columns: repeat(2, 1fr); }
+      .bento-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><img src="logo.png" alt="Prathy Construction"></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html" class="nav-cta">Get Quote</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> <span class="sep">/</span> Services</div>
+      <h1>OUR <span>SERVICES</span></h1>
+      <p>Complete residential construction services — from pre-approval to final handover, we manage every step professionally.</p>
+    </div>
+  </section>
+
+  <!-- ============================
+       SERVICES BENTO SECTION
+  ============================ -->
+  <section class="services-bento-section">
+    <div class="container">
+      <div class="section-label">Services</div>
+      <h2 class="section-title fade-in">BUILT FOR <span>EVERYTHING</span></h2>
+      <p class="section-desc fade-in">Six service pillars. One responsible team.</p>
+
+      <div class="bento-grid">
+
+        <!-- 1. FEATURED — Full Building Construction (spans 2 rows) -->
+        <div class="bento-featured fade-in">
+          <div>
+            <div class="core-badge">CORE SERVICE</div>
+            <h3>Full Building Construction</h3>
+            <p>Foundation to rooftop — professionally managed, on schedule, with full structural accountability.</p>
+            <ul class="bento-bullet-list">
+              <li>Foundation &amp; Plinth Level (~2 ft)</li>
+              <li>Slab Work at 10 ft height</li>
+              <li>Complete building execution</li>
+              <li>Full construction responsibility</li>
+            </ul>
+          </div>
+          <div class="bento-featured-num">04</div>
+        </div>
+
+        <!-- 2. Stats row -->
+        <div class="bento-stats fade-in">
+          <div class="stat-card">
+            <div class="stat-value">6+</div>
+            <div class="stat-label">Services</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Hidden<br>Costs</div>
+          </div>
+        </div>
+
+        <!-- 3. Pre-Construction (01) -->
+        <div class="bento-card fade-in">
+          <div class="bento-card-label">01</div>
+          <h3>Pre-Construction</h3>
+          <p>Legal groundwork before any build begins.</p>
+          <ul class="bento-bullet-list">
+            <li>Land Survey</li>
+            <li>VLT Payment</li>
+            <li>DTCP Approval</li>
+            <li>Building Plan Approval</li>
+          </ul>
+          <div class="bento-card-num">01</div>
+        </div>
+
+        <!-- 4. Agreement & Design (02) -->
+        <div class="bento-card fade-in">
+          <div class="bento-card-label">02</div>
+          <h3>Agreement &amp; Design</h3>
+          <p>Structural drawings and legal contracts locked before construction.</p>
+          <ul class="bento-bullet-list">
+            <li>Owner &amp; Construction Agreement</li>
+            <li>Structural Drawings</li>
+            <li>Modular Design Execution</li>
+          </ul>
+          <div class="bento-card-num">02</div>
+        </div>
+
+        <!-- 5. Additional Works (05) -->
+        <div class="bento-card compact fade-in">
+          <div class="bento-card-label">05 — ADDITIONAL WORKS</div>
+          <h3>Parapet wall · Cool roof tiles · Staircase · Anti-termite treatment</h3>
+          <div class="bento-card-num">05</div>
+        </div>
+
+        <!-- 6. Construction Setup (03) -->
+        <div class="bento-card fade-in">
+          <div class="bento-card-label">03</div>
+          <h3>Construction Setup</h3>
+          <p>All utilities arranged before the main build starts.</p>
+          <ul class="bento-bullet-list">
+            <li>Borewell Installation</li>
+            <li>Temporary EB Connection</li>
+            <li>Drainage &amp; Drinking Water</li>
+          </ul>
+          <div class="bento-card-num">03</div>
+        </div>
+
+        <!-- 7. Standard Inclusions -->
+        <div class="bento-inclusions fade-in">
+          <div class="inclusions-label">Standard Inclusions</div>
+          <div class="inclusion-pills">
+            <span class="inclusion-pill">Parapet Wall</span>
+            <span class="inclusion-pill">Cool Roof Tiles</span>
+            <span class="inclusion-pill">Staircase</span>
+            <span class="inclusion-pill">Anti-Termite</span>
+            <span class="inclusion-pill">Waterproofing</span>
+            <span class="inclusion-pill">Leakage Cover</span>
+          </div>
+        </div>
+
+        <!-- 8. Protection (06) -->
+        <div class="bento-card compact fade-in">
+          <div class="bento-card-label">06 — PROTECTION</div>
+          <h3>Crack treatment · Waterproofing · Leakage protection · Full warranty</h3>
+          <div class="bento-card-num">06</div>
+        </div>
+
+        <!-- 9. CTA -->
+        <div class="bento-cta fade-in">
+          <div>
+            <h3>Ready to build your home?</h3>
+            <p>Get a detailed quote — no obligation, no hidden fees.</p>
+          </div>
+          <a href="contact.html" class="btn-cta-dark">Request Quote ↗</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       PROCESS STEPPER SECTION
+  ============================ -->
+  <section class="process-section">
+    <div class="container">
+
+      <div class="section-label">Our Process &amp; Services</div>
+      <div class="process-header">
+        <h2>FROM SURVEY TO <span>HANDOVER</span></h2>
+        <p class="process-header-right">Step through each phase of your residential build.</p>
+      </div>
+
+      <!-- Phase Tabs -->
+      <div class="phase-tabs" id="phaseTabs">
+        <div class="phase-tab active" data-phase="0">
+          <span class="tab-num">PHASE 01</span>
+          <span class="tab-name">Pre-Construction</span>
+        </div>
+        <div class="phase-tab" data-phase="1">
+          <span class="tab-num">PHASE 02</span>
+          <span class="tab-name">Design</span>
+        </div>
+        <div class="phase-tab" data-phase="2">
+          <span class="tab-num">PHASE 03</span>
+          <span class="tab-name">Setup</span>
+        </div>
+        <div class="phase-tab" data-phase="3">
+          <span class="tab-num">PHASE 04</span>
+          <span class="tab-name">Build</span>
+        </div>
+        <div class="phase-tab" data-phase="4">
+          <span class="tab-num">PHASE 05</span>
+          <span class="tab-name">Finishing</span>
+        </div>
+        <div class="phase-tab" data-phase="5">
+          <span class="tab-num">PHASE 06</span>
+          <span class="tab-name">Protection</span>
+        </div>
+      </div>
+
+      <!-- Phase Content Area -->
+      <div class="phase-content-area" id="phaseContent">
+        <!-- Filled by JS -->
+      </div>
+
+      <!-- Navigation -->
+      <div class="phase-nav">
+        <button class="phase-nav-btn prev" id="prevBtn" onclick="changePhase(-1)" disabled>← Previous</button>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div class="scroll-hint">
+            <div class="scroll-btn">↓</div>
+          </div>
+          <div class="phase-dots" id="phaseDots"></div>
+        </div>
+        <button class="phase-nav-btn next" id="nextBtn" onclick="changePhase(1)">Next →</button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><img src="logo.png" alt="Prathy Construction"></a>
+          <p>Your trusted residential construction partner. Quality homes built with transparency and full responsibility.</p>
+          <div class="footer-social">
+            <!-- <a href="#"></a><a href="#">📸</a><a href="#">🎬</a><a href="#">💬</a>-->
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>PAGES</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="process.html">Process</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>SERVICES</h4>
+          <a href="services.html">Pre-Construction</a>
+          <a href="services.html">Structural Design</a>
+          <a href="services.html">Full Construction</a>
+          <a href="services.html">Waterproofing</a>
+        </div>
+        <div class="footer-col">
+          <h4>CONTACT</h4>
+          <a href="tel:+919380967065">+91 93809 67065</a>
+          <a href="mailto:prathyconstruction@gmail.com">prathyconstruction@gmail.com</a>
+          <a href="contact.html">Kanchipuram, Tamil Nadu</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Prathy Construction. All rights reserved.</p>
+        <p>Residential Construction Experts</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // ============================
+    // PHASE DATA
+    // ============================
+    const phases = [
+      {
+        label: "PHASE 01 — PRE-CONSTRUCTION",
+        title: "Legal Groundwork",
+        desc: "We handle every approval before a single foundation stone is placed — ensuring your project is legally sound from day one.",
+        items: ["Land Survey & Verification", "Vacant Land Tax (VLT)", "DTCP Approval", "Building Plan Approval"],
+        stat1Label: "APPROVALS HANDLED",
+        stat1Value: "4",
+        stat1Sub: "All legal clearances included",
+        infoTitle: "WHY IT MATTERS",
+        infoBody: "Skipping approvals risks demolition orders, fines, and unsellable property. We ensure full compliance before work begins."
+      },
+      {
+        label: "PHASE 02 — AGREEMENT & DESIGN",
+        title: "Plans Before Bricks",
+        desc: "Legal agreements and structural drawings are finalised before construction begins — no surprises mid-build.",
+        items: ["Owner & Construction Agreement", "Structural Drawings", "Modular Design Execution"],
+        stat1Label: "AGREEMENT TYPE",
+        stat1Value: "Legal",
+        stat1ValueClass: "accent-text",
+        stat1Sub: "Signed before any construction",
+        infoTitle: "OUR PROMISE",
+        infoBody: "Everything agreed in writing. No verbal commitments — your interests are protected with a full construction agreement."
+      },
+      {
+        label: "PHASE 03 — CONSTRUCTION SETUP",
+        title: "Utilities First",
+        desc: "All essential services are arranged and running before the main build begins — no delays on site.",
+        items: ["Borewell Installation", "Temporary EB Connection", "Drainage Connection", "Drinking Water Setup"],
+        stat1Label: "UTILITIES ARRANGED",
+        stat1Value: "4",
+        stat1Sub: "Water, power, drainage",
+        infoTitle: "NO DELAYS",
+        infoBody: "Construction halts cost time and money. We pre-arrange all utilities so your build runs uninterrupted from day one."
+      },
+      {
+        label: "PHASE 04 — FULL CONSTRUCTION",
+        title: "Foundation to Roof",
+        desc: "Complete building execution — from the foundation to the final slab, managed professionally and on schedule.",
+        items: ["Foundation Work", "Plinth Level (~2 ft)", "Slab Work (10 ft height)", "Full Building Construction"],
+        stat1Label: "SLAB HEIGHT",
+        stat1Value: "10 ft",
+        stat1Sub: "Standard residential build",
+        infoTitle: "FULL RESPONSIBILITY",
+        infoBody: "We take complete accountability for structural quality — from the first brick to the final pour."
+      },
+      {
+        label: "PHASE 05 — ADDITIONAL WORKS",
+        title: "Finishing Structures",
+        desc: "Every structural finishing element included in the standard package — no add-on charges.",
+        items: ["Parapet Wall Construction", "Cool Roof Tiles", "Staircase Structure", "Anti-Termite Treatment"],
+        stat1Label: "EXTRA CHARGES",
+        stat1Value: "₹0",
+        stat1Sub: "All included in package",
+        infoTitle: "COOL ROOF TILES",
+        infoBody: "Heat-reflective tiling keeps interiors cooler year-round — especially important in Tamil Nadu's climate."
+      },
+      {
+        label: "PHASE 06 — PROTECTION",
+        title: "Built to Last",
+        desc: "Long-term protection built into every structure — waterproofing, crack treatment, and full construction responsibility.",
+        items: ["Crack Treatment", "Professional Waterproofing", "Leakage Protection", "Full Construction Responsibility"],
+        stat1Label: "COVERAGE",
+        stat1Value: "100%",
+        stat1Sub: "Entire structure protected",
+        infoTitle: "OUR GUARANTEE",
+        infoBody: "We take full responsibility for the structure we build. Waterproofing failures are our problem to fix — not yours."
+      }
+    ];
+
+    let currentPhase = 0;
+
+    function renderPhase(idx) {
+      const p = phases[idx];
+      const content = document.getElementById('phaseContent');
+
+      const isAccentText = p.stat1ValueClass === 'accent-text';
+
+      content.innerHTML = `
+        <div class="phase-left">
+          <div class="phase-left-label">${p.label}</div>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="phase-items">
+            ${p.items.map(item => `
+              <div class="phase-item">
+                <div class="phase-item-dot"></div>
+                ${item}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="phase-right">
+          <div class="phase-info-card">
+            <div class="info-label">${p.stat1Label}</div>
+            <div class="info-value" style="${isAccentText ? 'font-family: Plus Jakarta Sans, sans-serif; font-size: 2rem; font-weight: 700;' : ''}">${p.stat1Value}</div>
+            <div class="info-sub">${p.stat1Sub}</div>
+          </div>
+          <div class="phase-info-card">
+            <div class="info-title">${p.infoTitle}</div>
+            <div class="info-body">${p.infoBody}</div>
+          </div>
+        </div>
+      `;
+
+      // Update tabs
+      document.querySelectorAll('.phase-tab').forEach((tab, i) => {
+        tab.classList.toggle('active', i === idx);
+      });
+
+      // Update dots
+      document.querySelectorAll('.phase-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === idx);
+      });
+
+      // Update nav buttons
+      document.getElementById('prevBtn').disabled = idx === 0;
+      document.getElementById('nextBtn').disabled = idx === phases.length - 1;
+    }
+
+    function changePhase(dir) {
+      const next = currentPhase + dir;
+      if (next < 0 || next >= phases.length) return;
+      currentPhase = next;
+      renderPhase(currentPhase);
+    }
+
+    // Init dots
+    const dotsContainer = document.getElementById('phaseDots');
+    phases.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'phase-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => { currentPhase = i; renderPhase(i); });
+      dotsContainer.appendChild(dot);
+    });
+
+    // Tab click
+    document.querySelectorAll('.phase-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        currentPhase = parseInt(tab.dataset.phase);
+        renderPhase(currentPhase);
+      });
+    });
+
+    // Initial render
+    renderPhase(0);
+  </script>
+</body>
+</html>
